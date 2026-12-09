@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "EREN - Gorev 2 Madde 05",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -134.4, "left": 120, "attrs": { "distance": "100" } },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": 33.6, "left": -153.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 81.6, "left": -153.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 129.6, "left": -153.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r4", "top": 177.6, "left": -153.6, "attrs": { "value": "220" } },
+
+    { "type": "wokwi-led", "id": "led_sol_ileri", "top": 0, "left": -240, "attrs": { "color": "green", "label": "SOL ILERI" } },
+    { "type": "wokwi-led", "id": "led_sol_geri", "top": 48, "left": -240, "attrs": { "color": "red", "label": "SOL GERI" } },
+    { "type": "wokwi-led", "id": "led_sag_ileri", "top": 96, "left": -240, "attrs": { "color": "green", "label": "SAG ILERI" } },
+    { "type": "wokwi-led", "id": "led_sag_geri", "top": 144, "left": -240, "attrs": { "color": "red", "label": "SAG GERI" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "sonar:VCC", "esp:5V", "red", [] ],
+    [ "sonar:GND", "esp:GND.2", "black", [] ],
+    [ "sonar:TRIG", "esp:4", "orange", [] ],
+    [ "sonar:ECHO", "esp:18", "blue", [] ],
+
+    [ "esp:32", "r1:2", "green", [] ],
+    [ "r1:1", "led_sol_ileri:A", "green", [] ],
+    [ "led_sol_ileri:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:33", "r2:2", "red", [] ],
+    [ "r2:1", "led_sol_geri:A", "red", [] ],
+    [ "led_sol_geri:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:26", "r3:2", "green", [] ],
+    [ "r3:1", "led_sag_ileri:A", "green", [] ],
+    [ "led_sag_ileri:C", "esp:GND.1", "black", [] ],
+
+    [ "esp:27", "r4:2", "red", [] ],
+    [ "r4:1", "led_sag_geri:A", "red", [] ],
+    [ "led_sag_geri:C", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

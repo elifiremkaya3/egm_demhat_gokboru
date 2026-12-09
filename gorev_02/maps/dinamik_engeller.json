@@ -1,0 +1,8 @@
+{
+  "description": "Simülasyon sırasında beliren engeller. step: engelin dünyada belirdiği adım; araç onu sensör menziline girince algılar.",
+  "events": [
+    {"step": 5,  "cells": [[13, 3]],           "note": "rota dışında beliren engel (yeniden planlama gerektirmez)"},
+    {"step": 12, "cells": [[10, 9], [11, 9]],  "note": "koridora devrilen ağaç"},
+    {"step": 24, "cells": [[5, 11], [6, 11]],  "note": "geçidi kapatan iş makinesi"}
+  ]
+}
