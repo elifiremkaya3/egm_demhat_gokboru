@@ -1,0 +1,7 @@
+﻿zaman,t_s,olay,kanal,deger,sinir,durum,aciklama
+2026-12-10T00:50:23.749,0.000,TEST_BASLADI,,,,NORMAL,"senaryo asiri_sicaklik, 20 Hz, süre 60 s"
+2026-12-10T00:50:54.529,30.780,SINIR_ASIMI,egzoz_sicakligi,756.25,750.00,UYARI,üst sınır
+2026-12-10T00:50:56.529,32.780,ACIL_DURDURMA,egzoz_sicakligi,774.02,750.00,ACIL_DURDURMA,"Egzoz sıcaklığı 2,0 s boyunca sınır üstünde kaldı"
+2026-12-10T00:50:56.530,32.781,YAKIT_KESILDI,,,,ACIL_DURDURMA,motora yakıt kesme komutu gönderildi
+2026-12-10T00:50:56.829,33.080,SINIR_NORMALE_DONDU,egzoz_sicakligi,735.65,750.00,ACIL_DURDURMA,"aşım 2,30 s sürdü"
+2026-12-10T00:51:04.579,40.830,TEST_BITTI,,,,ACIL_DURDURMA,ACIL_DURDURMA sonrası 8 s kayıt tamamlandı
