@@ -1,0 +1,105 @@
+# Görev 3 — Jet motoru veri toplama ve güvenlik izleme: ayar dosyası
+#
+# Güvenlik sınırları yalnızca bu dosyada tutulur; kodda sabit sınır yoktur.
+# Dosya her çalıştırmada doğrulanır: eksik, yazım hatalı veya tutarsız bir değer varsa
+# program başlamadan hata verir. Her testin kayıt klasörüne bu dosyanın bir kopyası
+# yazılır; rapor o kopyadaki sınırlarla üretilir.
+
+[test]
+sure_s = 60.0                  # testin toplam süresi
+ornekleme_hz = 20              # sensör örnekleme hızı (en az 10)
+mandal_sonrasi_kayit_s = 8.0   # acil durdurma / güvenli durumdan sonra, motor dururken kayda devam süresi
+cikti_klasoru = "kayitlar"     # göreli yol gorev_03 klasörüne göredir
+
+[sensor]
+baglanti_zaman_asimi_s = 0.5   # bu süre boyunca hiç paket gelmezse bağlantı koptu sayılır
+ardisik_gecersiz_esigi = 3     # bir kanalda art arda bu kadar saçma değer gelirse sensör arızası
+donma_suresi_s = 1.0           # bir kanal bu süre boyunca birebir aynı değeri verirse sensör donmuş sayılır
+                               # (geçerli aralığın alt ucu muaf: duran motor gerçekten 0 rpm okur)
+
+# Her kanal için:
+#   sinir                  üst uyarı sınırı; aşılınca UYARI
+#   asim_suresi_s          aşım bu süre kesintisiz sürerse ACİL DURDURMA
+#   kritik_sinir           (isteğe bağlı) aşıldığı anda ACİL DURDURMA; süre beklenmez
+#   alt_sinir              (isteğe bağlı) alt uyarı sınırı; motor bu değerin üstüne bir kez
+#                          çıktıktan sonra izlenir (çalıştırma sırasında devir zaten düşüktür)
+#   histerezis             aşım, değer sınırın bu kadar içine dönünce biter;
+#                          gürültü sınır çevresinde uyarıyı aç-kapa yaptıramaz
+#   gecerli_min/gecerli_max  fiziksel olarak mümkün aralık; dışındaki değer saçma
+#                          (sensör hatası) sayılır, istatistiğe ve sınır kontrolüne girmez
+
+[kanallar.devir]               # rpm
+sinir = 155000
+asim_suresi_s = 0.5
+kritik_sinir = 165000
+alt_sinir = 30000              # rölantinin (35 000) altı: motor çalışırken buraya düşerse alev sönmüş olabilir
+histerezis = 2000
+gecerli_min = 0
+gecerli_max = 250000
+
+[kanallar.egzoz_sicakligi]     # °C
+sinir = 750
+asim_suresi_s = 2.0
+kritik_sinir = 850
+histerezis = 10
+gecerli_min = -40
+gecerli_max = 1200
+
+[kanallar.itki]                # N
+sinir = 110
+asim_suresi_s = 1.0
+kritik_sinir = 125
+histerezis = 2
+gecerli_min = -20              # yük hücresi sıfır civarında biraz eksi okuyabilir
+gecerli_max = 300
+
+[kanallar.yakit_akisi]         # ml/dk
+sinir = 420
+asim_suresi_s = 1.0
+kritik_sinir = 480
+histerezis = 8
+gecerli_min = 0
+gecerli_max = 1000
+
+[senaryo]
+# normal | kisa_asim | asiri_sicaklik | kritik_sicaklik | alev_sonmesi
+# baglanti_kopmasi | sacma_deger | donmus_sensor
+aktif = "normal"
+ariza_baslangic_s = 25.0
+kisa_asim_genlik_c = 100.0         # kisa_asim: EGT'de geçici sıçrama (yalnız uyarı beklenir)
+kisa_asim_sure_s = 1.2             #   sıçramanın tepe süresi; egzoz asim_suresi_s'den kısa
+asiri_sicaklik_artis_c_s = 15.0    # asiri_sicaklik: EGT her saniye bu kadar artar (süreli acil durdurma)
+kritik_sicaklik_genlik_c = 220.0   # kritik_sicaklik: EGT 0,3 s içinde bu kadar sıçrar (anında acil durdurma)
+kopma_suresi_s = 3.0               # baglanti_kopmasi: verinin hiç gelmediği süre
+sacma_deger_suresi_s = 2.0         # sacma_deger: devir kanalının -32768 okuduğu süre
+# alev_sonmesi: yanma durur, devir düşer, yakıt akmaya devam eder (alt sınırla acil durdurma)
+# donmus_sensor: EGT sensörü son değerinde takılı kalır (donma tespitiyle güvenli durum)
+
+[simulator]
+tohum = 42                         # gürültü tohumu; satır silinirse her çalıştırmada farklı gürültü
+devir_rolanti = 35000
+devir_maks = 150000
+itki_maks_n = 100.0
+yakit_rolanti_ml_dk = 90.0
+yakit_maks_ml_dk = 380.0
+egt_ortam_c = 20.0
+egt_rolanti_c = 450.0
+egt_maks_c = 680.0
+devir_zaman_sabiti_s = 1.2
+egt_zaman_sabiti_s = 1.5
+egt_soguma_zaman_sabiti_s = 6.0
+# gaz profili: [zaman_s, gaz_yuzde]; 0 = rölanti, 100 = tam gaz; noktalar arası doğrusal
+gaz_profili = [[0, 0], [8, 0], [18, 100], [40, 100], [50, 0], [60, 0]]
+
+[simulator.gurultu]                # ölçüm gürültüsünün standart sapması (kanal birimiyle)
+devir = 400.0
+egzoz_sicakligi = 3.0
+itki = 0.8
+yakit_akisi = 4.0
+
+[rapor]
+kararli_bekleme_s = 5.0            # gaz komutu değiştikten sonra bu süre geçince bölge "kararlı" sayılır
+
+[grafik]
+pencere_s = 30.0                   # canlı grafikte gösterilen son süre
+yenileme_ms = 100                  # canlı grafik yenileme aralığı

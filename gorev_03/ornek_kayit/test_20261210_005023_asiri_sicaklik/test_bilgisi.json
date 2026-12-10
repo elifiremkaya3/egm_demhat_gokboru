@@ -1,0 +1,12 @@
+{
+  "baslangic": "2026-12-10T00:50:23.749",
+  "senaryo": "asiri_sicaklik",
+  "sure_s": 60.0,
+  "ornekleme_hz": 20.0,
+  "ayar_dosyasi": "ayarlar.toml",
+  "komut_satiri_degisiklikleri": {
+    "senaryo": "asiri_sicaklik"
+  },
+  "python": "3.14.6",
+  "isletim_sistemi": "Windows-11-10.0.22631-SP0"
+}
