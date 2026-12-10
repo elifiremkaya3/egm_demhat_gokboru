@@ -16,9 +16,9 @@
 #
 #  Kurulum:
 #    pip install ultralytics opencv-python lap
-#
+#  Kodlar ai ile hazırlanmıştır.
 #  Çalıştırma:
-#    python hava_savunma.py                      -> webcam (0), sınıf: bottle
+#    python hava_savunma.py                      -> webcam (0),
 #    python hava_savunma.py --source video.mp4   -> video dosyası
 #    python hava_savunma.py --cls person         -> başka bir sınıf
 #    python hava_savunma.py--save kayit.mp4     -> çıktıyı videoya kaydet
