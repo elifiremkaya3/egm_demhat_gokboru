@@ -1,0 +1,33 @@
+# Görev 3 testlerini her yüklemede Windows ve Linux'ta, Python 3.11 ve 3.14 ile çalıştırır.
+name: Görev 3 testleri
+
+on:
+  push:
+    paths:
+      - "gorev_03/**"
+      - ".github/workflows/gorev_03_testler.yml"
+  pull_request:
+    paths:
+      - "gorev_03/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Bağımlılıkları kur
+        run: python -m pip install -r gorev_03/requirements.txt
+      - name: Birim testleri
+        run: python -m pytest gorev_03/tests -q
+      - name: Uçtan uca çalıştırma (grafiksiz, kısa test)
+        run: python gorev_03/main.py --grafiksiz --sure 5
